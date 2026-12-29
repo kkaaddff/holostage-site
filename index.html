@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HoloStage — 把桌面变成你的私人 3D 掌心小舞台。轻折 iPhone Duo 摆在桌前，与喜爱的角色和治愈藏品相伴。" />
+  <meta property="og:title" content="HoloStage — 掌心 3D 全息小舞台" />
+  <meta property="og:description" content="轻轻一折，角色与治愈藏品便跃然桌前。一次买断，安静纯净，零广告零打扰。" />
+  <meta property="og:image" content="https://holo-stage.hengheng.online/assets/holo/berry.webp" />
+  <meta name="theme-color" content="#08050b" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <title>HoloStage — 掌心 3D 全息小舞台</title>
+  <style>
+    :root {
+      --bg: #08050c;
+      --elev: rgba(255, 255, 255, 0.042);
+      --elev-hover: rgba(255, 255, 255, 0.078);
+      --border: rgba(255, 255, 255, 0.10);
+      --border-hi: rgba(255, 255, 255, 0.22);
+      --text: #fbf6fa;
+      --muted: #b0a2ad;
+      --accent: #5ec8ff;
+      --accent-2: #6ce8dc;
+      --glow: rgba(84, 186, 255, 0.28);
+      --max-w: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(960px 620px at 66% 18%, var(--glow), transparent 64%),
+        radial-gradient(680px 520px at 14% 70%, rgba(120, 170, 255, 0.10), transparent 62%),
+        #07040b;
+      transition: background 0.6s ease;
+    }
+
+    /* Minimal Navbar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      background: rgba(9, 6, 13, 0.72);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+    }
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-links a, .nav-btn {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .nav-links a:hover, .nav-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.10);
+    }
+    .nav-btn.pill {
+      border-color: var(--border);
+      background: var(--elev);
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    /* Main Hero */
+    .wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .hero {
+      padding: 34px 0 42px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: 32px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 138, 184, 0.34);
+      background: rgba(255, 138, 184, 0.10);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    h1 {
+      font-size: clamp(34px, 4.5vw, 56px);
+      line-height: 1.09;
+      letter-spacing: -0.03em;
+      margin: 18px 0 16px;
+      font-weight: 800;
+    }
+    .grad {
+      background: linear-gradient(125deg, #ffffff 10%, var(--accent) 56%, var(--accent-2) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lead {
+      font-size: clamp(16px, 1.65vw, 18.5px);
+      color: var(--muted);
+      margin: 0 0 28px;
+      max-width: 440px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 650;
+      font-size: 15px;
+      border: 1px solid var(--border);
+      background: var(--elev);
+      color: var(--text);
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      background: var(--elev-hover);
+      border-color: var(--border-hi);
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #1a0f17;
+      border: none;
+      box-shadow: 0 12px 30px rgba(255, 138, 184, 0.28);
+    }
+    .btn.primary:hover {
+      box-shadow: 0 16px 38px rgba(255, 138, 184, 0.42);
+    }
+
+    /* Interactive 3D Duo Showcase */
+    .duo-stage-card {
+      position: relative;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: radial-gradient(ellipse 90% 80% at 50% 42%, rgba(30, 19, 38, 0.65), rgba(8, 5, 12, 0.94));
+      box-shadow: 0 32px 84px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+    .duo-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 11.8;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    .duo-viewport:active { cursor: grabbing; }
+    #duo3d {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .whisper {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: rgba(12, 8, 18, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      font-size: 12.5px;
+      color: rgba(255, 245, 250, 0.92);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .duo-dock {
+      padding: 14px 18px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(10, 6, 15, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .fold-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .fold-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+      min-width: 84px;
+    }
+    .fold-label strong {
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      margin-left: 4px;
+    }
+    .fold-slider {
+      flex: 1;
+      min-width: 130px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .angle-group {
+      display: flex;
+      gap: 6px;
+    }
+    .ang-btn {
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--elev);
+      color: var(--muted);
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .ang-btn:hover, .ang-btn.active {
+      color: var(--text);
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.11);
+    }
+    .scene-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .sc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--elev);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .sc-btn .dot { width: 7px; height: 7px; border-radius: 50%; }
+    .sc-btn:hover { color: var(--text); border-color: var(--border-hi); }
+    .sc-btn.active {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--accent);
+    }
+
+    /* 3 Minimal Lifestyle Highlights (Zero Tech Jargon) */
+    .highlights {
+      padding: 28px 0 64px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--elev);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 24px 26px;
+      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hi);
+      background: var(--elev-hover);
+    }
+    .card .ico {
+      font-size: 22px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+    .card h2 {
+      font-size: 18px;
+      margin: 0 0 8px;
+      letter-spacing: -0.01em;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    /* Minimal Footer */
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 24px 24px 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .foot-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    footer a { color: inherit; text-decoration: none; }
+    footer a:hover { color: var(--text); text-decoration: underline; }
+
+    /* Bilingual toggle */
+    [data-lang="en"] { display: none !important; }
+    html[lang="en"] [data-lang="zh"] { display: none !important; }
+    html[lang="en"] [data-lang="en"] { display: revert !important; }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; gap: 28px; }
+      .lead { max-width: none; }
+      .highlights { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 540px) {
+      .wrap { padding: 0 16px; }
+      .whisper { font-size: 11.5px; padding: 5px 11px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <img src="./assets/appicon.webp" alt="HoloStage" width="30" height="30" />
+        <span>HoloStage</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./support.html"><span data-lang="zh">支持</span><span data-lang="en">Support</span></a>
+        <a href="./privacy.html"><span data-lang="zh">隐私</span><span data-lang="en">Privacy</span></a>
+        <button class="nav-btn pill" id="motionToggle" type="button">⏸ <span data-lang="zh">暂停</span><span data-lang="en">Pause</span></button>
+        <button class="nav-btn pill" id="langToggle" type="button">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">
+          <span data-lang="zh">iPhone Duo &amp; iPhone · 掌心 3D 舞台</span>
+          <span data-lang="en">For iPhone Duo &amp; iPhone</span>
+        </span>
+        <h1>
+          <span data-lang="zh">把桌面变成你的<br /><span class="grad">私人 3D 小舞台</span></span>
+          <span data-lang="en">A Living 3D Stage,<br /><span class="grad">Right on Your Desk</span></span>
+        </h1>
+        <p class="lead">
+          <span data-lang="zh">将 iPhone Duo 轻轻一折摆在桌前，喜爱的角色与治愈藏品便跃然眼前。无需佩戴任何设备，轻轻转头，从每个角度感受立体而温柔的陪伴。</span>
+          <span data-lang="en">Fold your iPhone Duo onto your desk and watch animated characters and charming collectibles come alive in depth—no glasses needed, just glance around and enjoy.</span>
+        </p>
+
+        <div class="cta-row">
+          <a class="btn primary" href="https://apps.apple.com/app/id6853541453" target="_blank" rel="noopener noreferrer">
+            <span data-lang="zh">前往 App Store 获取</span>
+            <span data-lang="en">Get on App Store</span>
+          </a>
+          <a class="btn" href="./support.html">
+            <span data-lang="zh">使用说明</span>
+            <span data-lang="en">Guide &amp; Support</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- THREE.JS REAL 3D TITANIUM FOLDABLE IPHONE DUO STAGE -->
+      <div class="duo-stage-card">
+        <div class="duo-viewport" id="duoViewport">
+          <canvas id="duo3d" aria-label="iPhone Duo 3D 折叠舞台演示"></canvas>
+          <div class="whisper" id="whisper">
+            <span data-lang="zh">拖动旋转机身 · 移动鼠标看立体视差 · 滑动下方自由折叠</span>
+            <span data-lang="en">Drag to orbit · Move pointer for depth · Fold freely below</span>
+          </div>
+        </div>
+
+        <div class="duo-dock">
+          <div class="fold-row">
+            <label class="fold-label" for="foldSlider">
+              <span data-lang="zh">折叠角度</span><span data-lang="en">Fold</span>
+              <strong id="angleText">115°</strong>
+            </label>
+            <input class="fold-slider" id="foldSlider" type="range" min="88" max="180" value="115" step="1" />
+            <div class="angle-group">
+              <button class="ang-btn" type="button" data-angle="95">95°</button>
+              <button class="ang-btn active" type="button" data-angle="115">115°</button>
+              <button class="ang-btn" type="button" data-angle="145">145°</button>
+              <button class="ang-btn" type="button" data-angle="180"><span data-lang="zh">展平</span><span data-lang="en">Flat</span></button>
+            </div>
+          </div>
+
+          <div class="scene-row" role="tablist" aria-label="切换舞台">
+            <button class="sc-btn active" type="button" data-scene="berry">
+              <span class="dot" style="background:#5ec8ff"></span>
+              <span data-lang="zh">莓星 · 极光蓝</span><span data-lang="en">BerryStar</span>
+            </button>
+            <button class="sc-btn" type="button" data-scene="lingye">
+              <span class="dot" style="background:#5eece6"></span>
+              <span data-lang="zh">凌夜 · 极光玻璃房</span><span data-lang="en">LingYe</span>
+            </button>
+            <button class="sc-btn" type="button" data-scene="xiayu">
+              <span class="dot" style="background:#f5b76d"></span>
+              <span data-lang="zh">夏屿 · 法式烛光</span><span data-lang="en">XiaYu</span>
+            </button>
+            <button class="sc-btn" type="button" data-scene="cat">
+              <span class="dot" style="background:#d99a74"></span>
+              <span data-lang="zh">云朵猫 · 奶油云境</span><span data-lang="en">Cloud Cat</span>
+            </button>
+            <button class="sc-btn" type="button" data-scene="bear">
+              <span class="dot" style="background:#b79cff"></span>
+              <span data-lang="zh">摘星熊 · 月光紫雾</span><span data-lang="en">Star Bear</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="highlights" aria-label="产品亮点">
+      <article class="card">
+        <span class="ico">✨</span>
+        <h2><span data-lang="zh">一折即开演，转头见景深</span><span data-lang="en">Fold, Glance, Feel the Depth</span></h2>
+        <p><span data-lang="zh">无论放在书桌还是床头，轻轻晃动视角就能多角度欣赏角色舞姿与光影层次，直板 iPhone 同样可流畅体验。</span><span data-lang="en">Place it on your desk or nightstand and naturally look around your favorite dancers and glowing dioramas. Works beautifully on standard iPhones too.</span></p>
+      </article>
+      <article class="card">
+        <span class="ico">🎀</span>
+        <h2><span data-lang="zh">角色换装、治愈藏品与自由导入</span><span data-lang="en">Outfits, Collectibles &amp; Your Models</span></h2>
+        <p><span data-lang="zh">内置 3 位可换装唱跳角色、6 支动感舞台与配乐、6 件原创治愈藏品与 5 套光影主题，也支持把你自己的收藏模型摆上舞台。</span><span data-lang="en">Includes 3 stage characters with switchable outfits, 6 dance routines with music, 6 original collectibles, 5 atmospheric themes, plus your own imported 3D pieces.</span></p>
+      </article>
+      <article class="card">
+        <span class="ico">🌙</span>
+        <h2><span data-lang="zh">买断制 · 纯净离线陪伴</span><span data-lang="en">One-Time Purchase · Quiet &amp; Private</span></h2>
+        <p><span data-lang="zh">一次购买永久拥有，没有广告与订阅，不联网、不记录画面、不收集任何个人数据，只留给你安静放松的桌面时光。</span><span data-lang="en">Buy once, enjoy forever. No ads, no subscriptions, completely offline, with zero personal data collected.</span></p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-row">
+      <div>© 2026 HoloStage · <a href="mailto:zqc007@gmail.com">zqc007@gmail.com</a></div>
+      <div>
+        <a href="./support.html"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span></a> ·
+        <a href="./privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy</span></a> ·
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">皖ICP备20003974号-1</a>
+      </div>
+    </div>
+    <div style="opacity:0.78;">
+      <span data-lang="zh">致谢：舞蹈动作商业授权自 XSTAGE（Danstruct Co., Ltd.）；配乐来自 HoliznaCC0；角色基础模型改编自 VRoid Studio CC0 示例。</span>
+      <span data-lang="en">Credits: Dance motions licensed from XSTAGE (Danstruct Co., Ltd.); music by HoliznaCC0; character bases adapted from VRoid Studio CC0 samples.</span>
+    </div>
+  </footer>
+
+  <script src="./assets/three.min.js"></script>
+  <script>
+    (() => {
+      if (!window.THREE) return;
+
+      const viewport = document.getElementById('duoViewport');
+      const canvas = document.getElementById('duo3d');
+      const foldSlider = document.getElementById('foldSlider');
+      const angleText = document.getElementById('angleText');
+      const whisper = document.getElementById('whisper');
+
+      const SCENES = {
+        berry: {
+          img: './assets/holo/berry.webp',
+          accent: '#5ec8ff', accentHex: 0x5ec8ff,
+          bgDark: '#050c1a', bgMid: '#0e2b54', dot: '#a8dcff',
+          glowCSS: 'rgba(84, 186, 255, 0.28)', light: false, height: 2.46,
+          lines: ['「今天的掌心演唱会，只为你一个人点亮 ♪」', '「试着把折叠角拉到 95°，像不像桌上的微缩舞台？」', '「轻点舞台，送你一场星光蓝雨 ✨」']
+        },
+        lingye: {
+          img: './assets/holo/lingye.webp',
+          accent: '#5eece6', accentHex: 0x5eece6,
+          bgDark: '#040f15', bgMid: '#0d3642', dot: '#a8f8f7',
+          glowCSS: 'rgba(94, 236, 230, 0.25)', light: false, height: 2.40,
+          lines: ['「……你来了。别看别处，看我 🌙」', '「拖动机身，从侧面也能看清极光舞台的层次」', '「话不多，但每个舞步都在看你」']
+        },
+        xiayu: {
+          img: './assets/holo/xiayu.webp',
+          accent: '#f5b76d', accentHex: 0xf5b76d,
+          bgDark: '#130a05', bgMid: '#3d2210', dot: '#ffdba8',
+          glowCSS: 'rgba(245, 183, 109, 0.26)', light: false, height: 2.42,
+          lines: ['「辛苦啦！接下来的时间交给我 ☀️」', '「把夏天的风，跳给你看」', '「笑一个嘛，你笑起来最好看」']
+        },
+        cat: {
+          img: './assets/holo/cat.webp',
+          accent: '#d99a74', accentHex: 0xd99a74,
+          bgDark: '#dfd1c3', bgMid: '#faf1e8', dot: '#a67b5e',
+          glowCSS: 'rgba(217, 154, 116, 0.24)', light: true, height: 2.02,
+          lines: ['「奶油云朵猫 · 陪你安静把日子过软 ☁️」', '「温柔的奶油云境，放在书桌旁超治愈」', '「轻轻点一下，它会在光环里发光哦」']
+        },
+        bear: {
+          img: './assets/holo/bear.webp',
+          accent: '#b79cff', accentHex: 0xb79cff,
+          bgDark: '#0b081b', bgMid: '#241b4e', dot: '#d0c4ff',
+          glowCSS: 'rgba(183, 156, 255, 0.28)', light: false, height: 2.08,
+          lines: ['「怀抱弯月的摘星小熊 · 祝你今夜好梦 🌙」', '「月光紫雾小舞台，陪你度过安静的夜晚」', '「拖动屏幕绕一圈，看看温柔的紫雾光晕」']
+        }
+      };
+
+      // 1. Renderer & Scene
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.18;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(34, 16 / 11.8, 0.1, 40);
+      camera.position.set(0.0, 3.05, 6.45);
+
+      // 2. Procedural Apple Studio Softbox Environment (gives brushed titanium realistic sheen!)
+      function buildStudioEnv() {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        const envScene = new THREE.Scene();
+        envScene.background = new THREE.Color(0x0c0912);
+        const mkBox = (w, h, color, pos, look) => {
+          const m = new THREE.Mesh(
+            new THREE.PlaneGeometry(w, h),
+            new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })
+          );
+          m.position.set(...pos);
+          m.lookAt(...look);
+          envScene.add(m);
+        };
+        // Overhead key softbox + left/right specular strips for titanium bevels
+        mkBox(10, 6, 0xffffff, [0, 8, 2], [0, 0, 0]);
+        mkBox(8, 3, 0xffd2e6, [-7, 3, 4], [0, 0, 0]);
+        mkBox(8, 3, 0xc4f4ff, [7, 3.5, 3], [0, 0, 0]);
+        mkBox(9, 2.5, 0xffe4c2, [0, 2, -7], [0, 0, 0]);
+        const tex = pmrem.fromScene(envScene, 0.04).texture;
+        pmrem.dispose();
+        return tex;
+      }
+      scene.environment = buildStudioEnv();
+
+      // Studio lighting rig
+      scene.add(new THREE.AmbientLight(0xffffff, 0.45));
+      const keyLight = new THREE.DirectionalLight(0xfff6f8, 1.35);
+      keyLight.position.set(3.8, 6.5, 4.8);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.set(1024, 1024);
+      keyLight.shadow.bias = -0.0005;
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0xbcecff, 0.85);
+      rimLight.position.set(-4.5, 3.8, -3.2);
+      scene.add(rimLight);
+
+      const stageGlowLight = new THREE.PointLight(0xff8ab8, 2.2, 7.5, 1.6);
+      stageGlowLight.position.set(0, 0.85, 0.85);
+      scene.add(stageGlowLight);
+
+      // ============================================================
+      // 3. APPLE-GRADE ROUNDED TITANIUM FOLDABLE iPHONE DUO MODEL
+      // ============================================================
+      const W = 3.24;     // Inner landscape display width
+      const H = 2.08;     // Each folded half length
+      const T = 0.095;    // Ultra-slim titanium half thickness
+      const R_OUT = 0.24; // Apple continuous outer corner radius
+      const R_IN = 0.04;  // Precision hinge-side corner radius
+
+      // Create a rounded panel shape from x in [-w/2, w/2], y in [0, h]
+      // y = 0 is the hinge edge; y = h is the outer edge with large Apple corner radius
+      function makeHalfShape(w, h, rHinge, rOuter) {
+        const s = new THREE.Shape();
+        const hw = w / 2;
+        s.moveTo(-hw + rHinge, 0);
+        s.lineTo(hw - rHinge, 0);
+        s.quadraticCurveTo(hw, 0, hw, rHinge);
+        s.lineTo(hw, h - rOuter);
+        s.quadraticCurveTo(hw, h, hw - rOuter, h);
+        s.lineTo(-hw + rOuter, h);
+        s.quadraticCurveTo(-hw, h, -hw, h - rOuter);
+        s.lineTo(-hw, rHinge);
+        s.quadraticCurveTo(-hw, 0, -hw + rHinge, 0);
+        return s;
+      }
+
+      // Normalize ShapeGeometry UVs cleanly into [0,1]x[0,1]
+      function makeScreenGeom(w, h, rHinge, rOuter) {
+        const g = new THREE.ShapeGeometry(makeHalfShape(w, h, rHinge, rOuter), 24);
+        const pos = g.attributes.position;
+        const uvs = new Float32Array(pos.count * 2);
+        for (let i = 0; i < pos.count; i++) {
+          uvs[i * 2] = (pos.getX(i) + w / 2) / w;
+          uvs[i * 2 + 1] = pos.getY(i) / h;
+        }
+        g.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+        return g;
+      }
+
+      // Titanium Materials (Natural Space Titanium + Polished Bevel + Matte Glass Back)
+      const titaniumMat = new THREE.MeshPhysicalMaterial({
+        color: 0x45424d,
+        metalness: 0.92,
+        roughness: 0.24,
+        clearcoat: 0.45,
+        clearcoatRoughness: 0.22,
+        envMapIntensity: 1.45
+      });
+      const darkTitaniumMat = new THREE.MeshPhysicalMaterial({
+        color: 0x26242c,
+        metalness: 0.95,
+        roughness: 0.18,
+        clearcoat: 0.7,
+        clearcoatRoughness: 0.12,
+        envMapIntensity: 1.6
+      });
+      const bezelGlassMat = new THREE.MeshPhysicalMaterial({
+        color: 0x09090d,
+        metalness: 0.1,
+        roughness: 0.08,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.04,
+        reflectivity: 0.95
+      });
+      const backGlassMat = new THREE.MeshPhysicalMaterial({
+        color: 0x1e1c24,
+        metalness: 0.25,
+        roughness: 0.34,
+        clearcoat: 0.35,
+        clearcoatRoughness: 0.28
+      });
+
+      const chassisExtrudeOpts = {
+        depth: T,
+        bevelEnabled: true,
+        bevelThickness: 0.018,
+        bevelSize: 0.018,
+        bevelSegments: 6,
+        curveSegments: 24
+      };
+      const halfBodyGeo = new THREE.ExtrudeGeometry(makeHalfShape(W, H, R_IN, R_OUT), chassisExtrudeOpts);
+      const bezelGeo = makeScreenGeom(W - 0.04, H - 0.03, 0.02, R_OUT - 0.025);
+      const screenGeo = makeScreenGeom(W - 0.15, H - 0.10, 0.01, R_OUT - 0.08);
+
+      // Dynamic OLED textures (Floor + Wall)
+      const wallTexCanvas = document.createElement('canvas');
+      wallTexCanvas.width = 768; wallTexCanvas.height = 512;
+      const wallTexCtx = wallTexCanvas.getContext('2d');
+      const wallTex = new THREE.CanvasTexture(wallTexCanvas);
+      wallTex.encoding = THREE.sRGBEncoding;
+
+      const floorTexCanvas = document.createElement('canvas');
+      floorTexCanvas.width = 768; floorTexCanvas.height = 512;
+      const floorTexCtx = floorTexCanvas.getContext('2d');
+      const floorTex = new THREE.CanvasTexture(floorTexCanvas);
+      floorTex.encoding = THREE.sRGBEncoding;
+
+      function paintOledTextures(sc, spin) {
+        // Wall OLED (y=0 at bottom crease, y=512 at top bezel)
+        const wc = wallTexCtx;
+        const wg = wc.createRadialGradient(384, 340, 20, 384, 290, 440);
+        wg.addColorStop(0, sc.bgMid);
+        wg.addColorStop(1, sc.bgDark);
+        wc.fillStyle = wg;
+        wc.fillRect(0, 0, 768, 512);
+        // Soft dot matrix
+        wc.fillStyle = sc.dot;
+        wc.globalAlpha = sc.light ? 0.34 : 0.42;
+        for (let ix = 1; ix < 16; ix++) {
+          for (let iy = 1; iy < 11; iy++) {
+            wc.beginPath();
+            wc.arc(ix * 48, iy * 48, 2.2, 0, Math.PI * 2);
+            wc.fill();
+          }
+        }
+        // Subtle halo arch behind subject
+        wc.globalAlpha = 0.42;
+        wc.strokeStyle = sc.accent;
+        wc.lineWidth = 3;
+        wc.beginPath();
+        wc.arc(384, 278, 138, 0, Math.PI * 2);
+        wc.stroke();
+        wc.globalAlpha = 1;
+        wallTex.needsUpdate = true;
+
+        // Floor OLED (y=0 at top crease, y=512 at front lip)
+        const fc = floorTexCtx;
+        const fg = fc.createRadialGradient(384, 230, 18, 384, 240, 420);
+        fg.addColorStop(0, sc.bgMid);
+        fg.addColorStop(1, sc.bgDark);
+        fc.fillStyle = fg;
+        fc.fillRect(0, 0, 768, 512);
+        // Floor dot grid
+        fc.fillStyle = sc.dot;
+        fc.globalAlpha = sc.light ? 0.32 : 0.38;
+        for (let ix = 1; ix < 16; ix++) {
+          for (let iy = 1; iy < 11; iy++) {
+            fc.beginPath();
+            fc.arc(ix * 48, iy * 48, 2.1, 0, Math.PI * 2);
+            fc.fill();
+          }
+        }
+        // Luminous turntable rings
+        fc.save();
+        fc.translate(384, 232);
+        const pool = fc.createRadialGradient(0, 0, 8, 0, 0, 165);
+        pool.addColorStop(0, sc.accent);
+        pool.addColorStop(1, 'transparent');
+        fc.globalAlpha = sc.light ? 0.28 : 0.42;
+        fc.fillStyle = pool;
+        fc.beginPath(); fc.arc(0, 0, 165, 0, Math.PI * 2); fc.fill();
+
+        fc.globalAlpha = 0.88;
+        fc.strokeStyle = sc.accent;
+        fc.lineWidth = 4;
+        fc.beginPath(); fc.arc(0, 0, 96, 0, Math.PI * 2); fc.stroke();
+
+        fc.rotate(spin);
+        fc.globalAlpha = 0.6;
+        fc.setLineDash([18, 14]);
+        fc.lineWidth = 3;
+        fc.beginPath(); fc.arc(0, 0, 152, 0, Math.PI * 2); fc.stroke();
+        fc.setLineDash([]);
+        fc.restore();
+        fc.globalAlpha = 1;
+        floorTex.needsUpdate = true;
+      }
+
+      const wallScreenMat = new THREE.MeshPhysicalMaterial({
+        map: wallTex,
+        emissiveMap: wallTex,
+        emissive: new THREE.Color(0xffffff),
+        emissiveIntensity: 0.82,
+        roughness: 0.08,
+        metalness: 0.04,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.05
+      });
+      const floorScreenMat = new THREE.MeshPhysicalMaterial({
+        map: floorTex,
+        emissiveMap: floorTex,
+        emissive: new THREE.Color(0xffffff),
+        emissiveIntensity: 0.82,
+        roughness: 0.06,
+        metalness: 0.06,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.04
+      });
+
+      // Root group for the entire Folded iPhone Duo
+      const duoRoot = new THREE.Group();
+      scene.add(duoRoot);
+
+      // --- LOWER HALF (Floor Panel, rests flat on desk Y = 0, extending toward +Z) ---
+      const floorGroup = new THREE.Group();
+      // Shape is in XY plane (y: 0 -> H, extrude z: 0 -> T). Rotate +90° around X so y -> +Z, z -> -Y!
+      floorGroup.rotation.x = Math.PI / 2;
+      floorGroup.position.set(0, 0, 0.012);
+      duoRoot.add(floorGroup);
+
+      const floorBody = new THREE.Mesh(halfBodyGeo, titaniumMat);
+      floorBody.castShadow = true;
+      floorBody.receiveShadow = true;
+      floorGroup.add(floorBody);
+
+      const floorBezel = new THREE.Mesh(bezelGeo, bezelGlassMat);
+      floorBezel.position.set(0, 0.01, -0.019);
+      floorBezel.rotation.y = Math.PI; // face upward (-Z in local = +Y in world!)
+      floorGroup.add(floorBezel);
+
+      const floorScreen = new THREE.Mesh(screenGeo, floorScreenMat);
+      floorScreen.position.set(0, 0.02, -0.022);
+      floorScreen.rotation.y = Math.PI;
+      floorGroup.add(floorScreen);
+
+      // Hardware buttons & USB-C port on Lower Half
+      const btnGeo = new THREE.BoxGeometry(0.026, 0.28, 0.036);
+      const volUp = new THREE.Mesh(btnGeo, darkTitaniumMat);
+      volUp.position.set(-W / 2 - 0.022, 1.12, T * 0.5);
+      floorGroup.add(volUp);
+      const volDn = new THREE.Mesh(btnGeo, darkTitaniumMat);
+      volDn.position.set(-W / 2 - 0.022, 0.74, T * 0.5);
+      floorGroup.add(volDn);
+      const usbc = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.02, 0.042), new THREE.MeshBasicMaterial({ color: 0x050507 }));
+      usbc.position.set(0, H + 0.014, T * 0.5);
+      floorGroup.add(usbc);
+
+      // --- SCULPTED TITANIUM HINGE SPINE ALONG CREASE (Y=0, Z=0) ---
+      const hingeGroup = new THREE.Group();
+      duoRoot.add(hingeGroup);
+
+      const hingeBarrel = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.062, 0.062, W - 0.08, 32),
+        darkTitaniumMat
+      );
+      hingeBarrel.rotation.z = Math.PI / 2;
+      hingeBarrel.position.set(0, -0.048, -0.008);
+      hingeGroup.add(hingeBarrel);
+
+      // Left & right precision titanium hinge end-caps
+      [-W / 2 + 0.02, W / 2 - 0.02].forEach((xPos) => {
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.066, 0.066, 0.09, 24), titaniumMat);
+        cap.rotation.z = Math.PI / 2;
+        cap.position.set(xPos, -0.048, -0.008);
+        hingeGroup.add(cap);
+      });
+
+      // Subtle glowing crease accent seam
+      const creaseLine = new THREE.Mesh(
+        new THREE.BoxGeometry(W - 0.16, 0.006, 0.010),
+        new THREE.MeshBasicMaterial({ color: 0xff8ab8, transparent: true, opacity: 0.65 })
+      );
+      creaseLine.position.set(0, 0.004, 0);
+      duoRoot.add(creaseLine);
+
+      // --- UPPER HALF (Wall Panel, pivots cleanly around X axis at crease (0,0,0)) ---
+      const wallPivot = new THREE.Group();
+      duoRoot.add(wallPivot);
+
+      // In local wallPivot, shape lies in XY (y: 0 -> H, extrude z: 0 -> -T so front glass sits at z = 0)
+      const wallBody = new THREE.Mesh(halfBodyGeo, titaniumMat);
+      wallBody.position.set(0, 0.012, -T);
+      wallBody.castShadow = true;
+      wallBody.receiveShadow = true;
+      wallPivot.add(wallBody);
+
+      // Matte glass back panel + sleek Apple-style camera island on rear of upper half
+      const backPlate = new THREE.Mesh(bezelGeo, backGlassMat);
+      backPlate.position.set(0, 0.02, -T - 0.019);
+      backPlate.rotation.y = Math.PI;
+      wallPivot.add(backPlate);
+
+      const camBump = new THREE.Mesh(
+        new THREE.ExtrudeGeometry(makeHalfShape(0.82, 0.82, 0.18, 0.18), { depth: 0.03, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 4 }),
+        darkTitaniumMat
+      );
+      camBump.position.set(-0.92, 1.04, -T - 0.052);
+      wallPivot.add(camBump);
+
+      // Two subtle rear camera lenses on the plateau
+      [[-1.12, 1.62], [-0.72, 1.62], [-0.92, 1.28]].forEach(([lx, ly]) => {
+        const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.145, 0.026, 24), titaniumMat);
+        ring.rotation.x = Math.PI / 2;
+        ring.position.set(lx, ly, -T - 0.062);
+        wallPivot.add(ring);
+        const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.03, 24), bezelGlassMat);
+        lens.rotation.x = Math.PI / 2;
+        lens.position.set(lx, ly, -T - 0.065);
+        wallPivot.add(lens);
+      });
+
+      // Inner front glass bezel & rounded OLED display
+      const wallBezel = new THREE.Mesh(bezelGeo, bezelGlassMat);
+      wallBezel.position.set(0, 0.012, 0.019);
+      wallPivot.add(wallBezel);
+
+      const wallScreen = new THREE.Mesh(screenGeo, wallScreenMat);
+      wallScreen.position.set(0, 0.02, 0.022);
+      wallPivot.add(wallScreen);
+
+      // Inner front camera punch-hole at top center
+      const innerCam = new THREE.Mesh(new THREE.CircleGeometry(0.038, 24), new THREE.MeshBasicMaterial({ color: 0x030306 }));
+      innerCam.position.set(0, H - 0.085, 0.025);
+      wallPivot.add(innerCam);
+
+      // Side Power button on upper half right rim
+      const pwrBtn = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.36, 0.036), darkTitaniumMat);
+      pwrBtn.position.set(W / 2 + 0.022, 1.22, -T * 0.5);
+      wallPivot.add(pwrBtn);
+
+      // ============================================================
+      // 4. INFINITE DARK CYCLORAMA DESK (SOFT RADIAL FADE, NO HARD HORIZON)
+      // ============================================================
+      const deskMaskCanvas = document.createElement('canvas');
+      deskMaskCanvas.width = 256; deskMaskCanvas.height = 256;
+      const dmCtx = deskMaskCanvas.getContext('2d');
+      dmCtx.fillStyle = '#000';
+      dmCtx.fillRect(0, 0, 256, 256);
+      const dmGrad = dmCtx.createRadialGradient(128, 128, 28, 128, 128, 122);
+      dmGrad.addColorStop(0, '#e8e8e8');
+      dmGrad.addColorStop(0.52, '#555555');
+      dmGrad.addColorStop(1, '#000000');
+      dmCtx.fillStyle = dmGrad;
+      dmCtx.fillRect(0, 0, 256, 256);
+      const desk = new THREE.Mesh(
+        new THREE.CircleGeometry(5.6, 64),
+        new THREE.MeshStandardMaterial({
+          color: 0x0d0914, roughness: 0.42, metalness: 0.25,
+          transparent: true, alphaMap: new THREE.CanvasTexture(deskMaskCanvas), depthWrite: false
+        })
+      );
+      desk.rotation.x = -Math.PI / 2;
+      desk.position.set(0, -T - 0.022, 0.55);
+      desk.receiveShadow = true;
+      scene.add(desk);
+
+      // ============================================================
+      // 5. VOLUMETRIC 3D HOLOGRAM RISING OUT OF THE FOLDED DUO
+      // ============================================================
+      const holoGroup = new THREE.Group();
+      holoGroup.position.set(0, 0.04, 0.94);
+      duoRoot.add(holoGroup);
+
+      // Volumetric glowing light beam cone (additive soft gradient)
+      const beamCanvas = document.createElement('canvas');
+      beamCanvas.width = 64; beamCanvas.height = 256;
+      const bctx = beamCanvas.getContext('2d');
+      const bgGrad = bctx.createLinearGradient(0, 256, 0, 0);
+      bgGrad.addColorStop(0, 'rgba(255,255,255,0.42)');
+      bgGrad.addColorStop(0.55, 'rgba(255,255,255,0.10)');
+      bgGrad.addColorStop(1, 'rgba(255,255,255,0)');
+      bctx.fillStyle = bgGrad;
+      bctx.fillRect(0, 0, 64, 256);
+      const beamTex = new THREE.CanvasTexture(beamCanvas);
+      const beamMat = new THREE.MeshBasicMaterial({
+        map: beamTex, color: 0xff8ab8, transparent: true, opacity: 0.55,
+        blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+      });
+      const beamMesh = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 0.56, 2.35, 40, 1, true), beamMat);
+      beamMesh.position.y = 1.16;
+      holoGroup.add(beamMesh);
+
+      // Two floating 3D holographic halo rings orbiting around the subject
+      const haloMat = new THREE.MeshBasicMaterial({
+        color: 0xff8ab8, transparent: true, opacity: 0.42,
+        blending: THREE.AdditiveBlending, depthWrite: false
+      });
+      const halo1 = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.009, 12, 72), haloMat);
+      halo1.rotation.x = Math.PI / 2 + 0.16;
+      halo1.position.y = 0.72;
+      holoGroup.add(halo1);
+
+      const halo2 = new THREE.Mesh(new THREE.TorusGeometry(1.04, 0.007, 12, 72), haloMat);
+      halo2.rotation.x = Math.PI / 2 - 0.22;
+      halo2.position.y = 1.28;
+      holoGroup.add(halo2);
+
+      // Hologram Subject Plane + Floor Reflection Plane
+      const texLoader = new THREE.TextureLoader();
+      const holoTextures = {};
+      Object.entries(SCENES).forEach(([k, s]) => {
+        const tx = texLoader.load(s.img, (loaded) => {
+          if (k === currentKey) applySubjectAspect(loaded, SCENES[k].height);
+        });
+        tx.encoding = THREE.sRGBEncoding;
+        holoTextures[k] = tx;
+      });
+
+      const subjMat = new THREE.MeshBasicMaterial({
+        transparent: true, alphaTest: 0.04, side: THREE.DoubleSide, toneMapped: false
+      });
+      const subjMesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), subjMat);
+      subjMesh.position.y = 1.22;
+      holoGroup.add(subjMesh);
+
+      const reflMat = new THREE.MeshBasicMaterial({
+        transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide
+      });
+      const reflMesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), reflMat);
+      reflMesh.rotation.x = -Math.PI / 2;
+      reflMesh.position.set(0, -0.012, 0.56);
+      holoGroup.add(reflMesh);
+
+      function applySubjectAspect(tx, targetH) {
+        if (!tx.image || !tx.image.height) return;
+        const aspect = tx.image.width / tx.image.height;
+        const w = targetH * aspect;
+        subjMesh.scale.set(w, targetH, 1);
+        subjMesh.position.y = targetH * 0.5 + 0.05;
+        reflMesh.scale.set(w * 0.96, targetH * 0.42, 1);
+        reflMesh.position.z = targetH * 0.20;
+      }
+
+      // 85 True 3D Orbiting Starlight Particles (genuine WebGL depth front & back!)
+      const pCount = 85;
+      const pPos = new Float32Array(pCount * 3);
+      const pMeta = [];
+      for (let i = 0; i < pCount; i++) {
+        pMeta.push({
+          ang: Math.random() * Math.PI * 2,
+          rad: 0.65 + Math.random() * 0.85,
+          y: 0.15 + Math.random() * 2.25,
+          spd: (0.28 + Math.random() * 0.42) * (i % 2 ? 1 : -1),
+          ph: Math.random() * Math.PI * 2
+        });
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+      const dotCanvas = document.createElement('canvas');
+      dotCanvas.width = 32; dotCanvas.height = 32;
+      const dctx = dotCanvas.getContext('2d');
+      const dg = dctx.createRadialGradient(16, 16, 1, 16, 16, 15);
+      dg.addColorStop(0, 'rgba(255,255,255,1)');
+      dg.addColorStop(0.45, 'rgba(255,255,255,0.65)');
+      dg.addColorStop(1, 'rgba(255,255,255,0)');
+      dctx.fillStyle = dg; dctx.fillRect(0, 0, 32, 32);
+
+      const pMat = new THREE.PointsMaterial({
+        size: 0.085, map: new THREE.CanvasTexture(dotCanvas),
+        color: 0xffb6d2, transparent: true, opacity: 0.9,
+        blending: THREE.AdditiveBlending, depthWrite: false
+      });
+      const particles = new THREE.Points(pGeo, pMat);
+      holoGroup.add(particles);
+
+      // Click sparkle bursts
+      const burstCount = 36;
+      const burstPos = new Float32Array(burstCount * 3);
+      const burstVel = Array.from({ length: burstCount }, () => [0, 0, 0]);
+      let burstLife = 0;
+      const burstGeo = new THREE.BufferGeometry();
+      burstGeo.setAttribute('position', new THREE.BufferAttribute(burstPos, 3));
+      const burstMat = new THREE.PointsMaterial({
+        size: 0.11, map: pMat.map, color: 0xffffff,
+        transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false
+      });
+      const burstPts = new THREE.Points(burstGeo, burstMat);
+      holoGroup.add(burstPts);
+
+      function triggerBurst() {
+        burstLife = 1.0;
+        for (let i = 0; i < burstCount; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const r = 0.7 + Math.random() * 1.4;
+          burstPos[i * 3] = (Math.random() - 0.5) * 0.4;
+          burstPos[i * 3 + 1] = 0.8 + Math.random() * 0.8;
+          burstPos[i * 3 + 2] = (Math.random() - 0.5) * 0.4;
+          burstVel[i] = [Math.cos(a) * r, 0.8 + Math.random() * 1.4, Math.sin(a) * r];
+        }
+        burstGeo.attributes.position.needsUpdate = true;
+      }
+
+      // ============================================================
+      // 6. STATE, SCENE SWITCHING & INTERACTION
+      // ============================================================
+      let currentKey = 'berry';
+      let foldDeg = 115, targetFoldDeg = 115;
+      let orbitYaw = 0, targetYaw = 0.22;
+      let orbitPitch = 0.36, targetPitch = 0.36;
+      let isDragging = false, pointerHover = false;
+      let dragStartX = 0, dragStartY = 0, startYaw = 0, startPitch = 0, movedDist = 0;
+      let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let t = 0, lastNow = performance.now(), lineIdx = 0;
+
+      function applyScene(key) {
+        currentKey = key;
+        const sc = SCENES[key];
+        document.documentElement.style.setProperty('--accent', sc.accent);
+        document.documentElement.style.setProperty('--glow', sc.glowCSS);
+        stageGlowLight.color.setHex(sc.accentHex);
+        beamMat.color.setHex(sc.accentHex);
+        haloMat.color.setHex(sc.accentHex);
+        pMat.color.setHex(sc.accentHex);
+        creaseLine.material.color.setHex(sc.accentHex);
+        subjMat.map = holoTextures[key];
+        subjMat.needsUpdate = true;
+        reflMat.map = holoTextures[key];
+        reflMat.needsUpdate = true;
+        if (holoTextures[key].image) applySubjectAspect(holoTextures[key], sc.height);
+        paintOledTextures(sc, t * 0.5);
+      }
+      applyScene('berry');
+
+      function resize() {
+        const w = viewport.clientWidth;
+        const h = viewport.clientHeight;
+        if (!w || !h) return;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      // Smooth pointer orbit + drag inspection + tap sparkle burst
+      viewport.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        movedDist = 0;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        startYaw = targetYaw;
+        startPitch = targetPitch;
+        viewport.setPointerCapture(e.pointerId);
+      });
+      viewport.addEventListener('pointermove', (e) => {
+        const rect = viewport.getBoundingClientRect();
+        if (isDragging) {
+          const dx = e.clientX - dragStartX;
+          const dy = e.clientY - dragStartY;
+          movedDist = Math.hypot(dx, dy);
+          targetYaw = Math.max(-1.25, Math.min(1.25, startYaw - dx * 0.0075));
+          targetPitch = Math.max(0.14, Math.min(0.82, startPitch + dy * 0.0055));
+        } else if (e.pointerType !== 'touch') {
+          pointerHover = true;
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          targetYaw = nx * 0.72;
+          targetPitch = 0.36 + ny * 0.24;
+        }
+      });
+      viewport.addEventListener('pointerup', () => {
+        if (isDragging && movedDist < 8) {
+          triggerBurst();
+          const lines = SCENES[currentKey].lines;
+          whisper.textContent = lines[lineIdx % lines.length];
+          lineIdx++;
+        }
+        isDragging = false;
+      });
+      viewport.addEventListener('pointerleave', () => {
+        isDragging = false;
+        pointerHover = false;
+      });
+
+      function setFold(val) {
+        const deg = Math.max(88, Math.min(180, Number(val)));
+        targetFoldDeg = deg;
+        foldSlider.value = String(deg);
+        angleText.textContent = `${deg}°`;
+        document.querySelectorAll('.ang-btn').forEach((b) => {
+          b.classList.toggle('active', Number(b.dataset.angle) === deg);
+        });
+      }
+      foldSlider.addEventListener('input', (e) => setFold(e.target.value));
+      document.querySelectorAll('.ang-btn').forEach((b) => b.addEventListener('click', () => setFold(b.dataset.angle)));
+
+      document.querySelectorAll('.sc-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.sc-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          applyScene(btn.dataset.scene);
+          whisper.textContent = SCENES[btn.dataset.scene].lines[0];
+          triggerBurst();
+        });
+      });
+
+      // Pause / Play & Language Toggle
+      const motionBtn = document.getElementById('motionToggle');
+      const syncMotion = () => {
+        motionBtn.innerHTML = (paused ? '▶ ' : '⏸ ') +
+          '<span data-lang="zh">' + (paused ? '恢复' : '暂停') + '</span>' +
+          '<span data-lang="en">' + (paused ? 'Play' : 'Pause') + '</span>';
+      };
+      syncMotion();
+      motionBtn.addEventListener('click', () => { paused = !paused; syncMotion(); });
+
+      const langBtn = document.getElementById('langToggle');
+      langBtn.addEventListener('click', () => {
+        const isEn = document.documentElement.lang === 'en';
+        document.documentElement.lang = isEn ? 'zh-Hans' : 'en';
+        langBtn.textContent = isEn ? 'EN' : '中文';
+      });
+
+      // ============================================================
+      // 7. ANIMATION LOOP (60fps WebGL PBR)
+      // ============================================================
+      let oledTick = 0;
+      function animate(now) {
+        const dt = Math.min((now - lastNow) / 1000, 0.05);
+        lastNow = now;
+        if (!paused) t += dt;
+
+        // Idle gentle showcase orbit when user isn't hovering/dragging
+        if (!isDragging && !pointerHover && !paused) {
+          targetYaw = Math.sin(t * 0.55) * 0.42;
+          targetPitch = 0.34 + Math.cos(t * 0.42) * 0.07;
+        }
+
+        foldDeg += (targetFoldDeg - foldDeg) * Math.min(1, dt * 10);
+        orbitYaw += (targetYaw - orbitYaw) * Math.min(1, dt * 8);
+        orbitPitch += (targetPitch - orbitPitch) * Math.min(1, dt * 8);
+
+        // Apply hinge angle to Upper Wall Half:
+        // At 90°: rotation.x = 0 (upright vertical +Y)
+        // At 115°: rotation.x = -(115-90)° = -25° (tilted gently back!)
+        // At 180°: rotation.x = -90° (flat along -Z!)
+        wallPivot.rotation.x = -((foldDeg - 90) * Math.PI) / 180;
+
+        // Camera spherical orbit centered on the folded stage volume
+        const dist = 6.35;
+        const targetY = 0.88;
+        const targetZ = 0.42;
+        camera.position.set(
+          Math.sin(orbitYaw) * Math.cos(orbitPitch) * dist,
+          targetY + Math.sin(orbitPitch) * dist,
+          targetZ + Math.cos(orbitYaw) * Math.cos(orbitPitch) * dist
+        );
+        camera.lookAt(0, targetY, targetZ);
+
+        // Hologram gentle levitation & subtle gaze-follow toward camera
+        const floatBob = Math.sin(t * 2.1) * 0.045;
+        const baseH = SCENES[currentKey].height;
+        subjMesh.position.y = baseH * 0.5 + 0.06 + floatBob;
+        subjMesh.rotation.y = orbitYaw * 0.65;
+        reflMesh.rotation.z = -orbitYaw * 0.65;
+
+        // Rotate 3D holographic halo rings
+        halo1.rotation.z = t * 0.6;
+        halo2.rotation.z = -t * 0.45;
+        halo2.position.y = 1.24 + Math.sin(t * 1.5) * 0.06;
+
+        // Update 3D orbiting starlight particles
+        const arr = pGeo.attributes.position.array;
+        for (let i = 0; i < pCount; i++) {
+          const m = pMeta[i];
+          const a = m.ang + t * m.spd;
+          arr[i * 3] = Math.cos(a) * m.rad;
+          arr[i * 3 + 1] = m.y + Math.sin(t * 1.7 + m.ph) * 0.08;
+          arr[i * 3 + 2] = Math.sin(a) * m.rad;
+        }
+        pGeo.attributes.position.needsUpdate = true;
+
+        // Update click sparkle burst
+        if (burstLife > 0) {
+          burstLife = Math.max(0, burstLife - dt * 1.15);
+          burstMat.opacity = burstLife;
+          const ba = burstGeo.attributes.position.array;
+          for (let i = 0; i < burstCount; i++) {
+            ba[i * 3] += burstVel[i][0] * dt;
+            ba[i * 3 + 1] += burstVel[i][1] * dt;
+            ba[i * 3 + 2] += burstVel[i][2] * dt;
+            burstVel[i][1] -= 2.2 * dt;
+          }
+          burstGeo.attributes.position.needsUpdate = true;
+        }
+
+        // Gently rotate floor turntable ring texture at ~20fps for low CPU
+        oledTick += dt;
+        if (oledTick > 0.05 && !paused) {
+          oledTick = 0;
+          paintOledTextures(SCENES[currentKey], t * 0.55);
+        }
+
+        renderer.render(scene, camera);
+        requestAnimationFrame(animate);
+      }
+
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
